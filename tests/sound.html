@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Sacred Roads · Web Audio test</title>
+<pre id="report">Rendering six 8-second mixes in memory…</pre>
+<script type="module">
+import {soundscape} from '../src/soundscape.js';
+import {journeys} from '../src/trails.js';
+const report=document.querySelector('#report');
+for(const j of journeys){
+  const rate=24000,c=new OfflineAudioContext(2,rate*8,rate),stereo=c.createChannelMerger(2);
+  stereo.connect(c.destination);
+  const channels=[0,1].map(i=>{const bus=c.createGain();bus.connect(stereo,0,i);return bus});
+  const sound=soundscape(c,...channels);
+  sound.start(j.index);
+  const advance=t=>{
+    sound.update(6,6*t,9);
+    if(t<7.5)c.suspend(t+.125).then(()=>{advance(t+.125);c.resume()});
+    else sound.stop()
+  };
+  advance(0);
+  const buf=await c.startRendering();
+  const value=[0,1].map(i=>{
+    const v=buf.getChannelData(i);
+    let power=0,peak=0,end=0;
+    v.forEach((sample,k)=>{power+=sample*sample;peak=Math.max(peak,Math.abs(sample));if(k>rate*7.94)end=Math.max(end,Math.abs(sample))});
+    const rms=Math.sqrt(power/v.length);
+    if(!(peak<1&&end<.001&&rms>.0001))throw Error(j.name+' channel '+i+' peak '+peak+' tail '+end+' RMS '+rms);
+    return 'RMS '+rms.toFixed(4)+' peak '+peak.toFixed(3)
+  });
+  report.textContent+='\n'+j.name+' music '+value[0]+' · ambience '+value[1];
+}
+report.textContent+='\nPASS both channels active, within range, quiet after stop.';
+</script>
