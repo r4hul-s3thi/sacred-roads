@@ -222,7 +222,14 @@
         <button class="round" aria-label="Back from journal" id="closeJournal">←</button>
       </header>
       <div id="totals"></div>
+      <div id="journeyGoal"></div>
       <div id="stamps"></div>
+      <div id="passportTools">
+        <button id="saveRide">Export progress</button>
+        <button id="openRideFile">Import progress</button>
+        <input id="rideFile" type="file" accept=".json,application/json" hidden />
+      </div>
+      <p id="backupNote" role="status">Transfer your garage, stops and personal bests with a JSON file.</p>
       <p id="journalNote"></p>
     </dialog>
     <dialog id="settings" aria-labelledby="settingsTitle">

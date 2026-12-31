@@ -1,43 +1,32 @@
-# Sacred Roads · Holy Trails of India
+# Sacred Roads
 
-[**Play Sacred Roads on GitHub Pages**](https://r4hul-s3thi.github.io/sacred-roads/)
+**A 3D ride across six Indian landscapes, built with JavaScript, Three.js and WebGL 2.** Choose from 12 vehicles, collect 45 stop stamps and keep a separate best time for each trail and vehicle.
 
-Explore six scenic trails on twelve vehicles. Select **Start Ride**, choose a trail and a stop, then start the ride. Hold **W** or use the accelerator to move. **Space** starts cruise, **C** changes camera and **Esc** pauses. The garage offers a free test ride even on locked vehicles.
+[Play in your browser](https://r4hul-s3thi.github.io/sacred-roads/) · [Start in Puri](https://r4hul-s3thi.github.io/sacred-roads/?trail=puri) · [Controls](#ride-controls) · [Run locally](#launch) · [Tests](#optional-checks)
 
-Run the source edition over HTTP in a browser with WebGL 2. See [Launch](#launch) and [Ride controls](#ride-controls) below.
+## Take your first ride
 
-## Publish with GitHub Pages
+1. Open **Start Ride**, pick a route and leave **Scenic** selected. Try **Puri** for the coast or **Varanasi** for the riverfront.
+2. Hold **W** to accelerate, steer with **A** and **D**, or press **Space** for cruise. Touch controls appear on the ride screen.
+3. Press **C** to change the camera. Press **P** to frame a photo. Pause with **Esc** and open the ride journal to see the next undiscovered stop.
+4. Try a time trial when you know the route. Your first acceleration starts the clock.
 
-1. Open the source folder or extract a ZIP of this repository. Use a dedicated GitHub repository with a `main` branch.
-2. Commit the **contents** of the folder to that branch. Confirm that `index.html`, `styles.css`, `src/`, and `vendor/` are directly at the repository root. Keep the file names and the Three.js license intact. The packaged `.nojekyll` file marks this as a static site.
-3. Open **Settings → Pages** in that repository. Under **Build and deployment**, select **Deploy from a branch**. Choose **main** and **/(root)**, then **Save**.
-4. Once deployment finishes, use the site link in Pages. Open the garage and start a trail. Verify that the game can load `./src/main.js` and `./vendor/three.module.min.js` from the project subdirectory. A 404 usually means the folder was nested one level too deep or the case of a file name changed.
+## Take your progress with you
 
-No installation, API keys, backend or build command are needed. Hosting makes the published files accessible to site visitors. Saved progress stays in browser storage. A different site origin starts with its own storage. See [GitHub’s publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+The game stores progress in this browser on this site. **Continue** uses your most recently discovered stop on the selected trail. Returning to a known stop leaves discovery order intact.
 
-## Graphics and performance
+Choose **Ride journal → Export progress** to save a small JSON file. Open **Import progress** in another browser, review the trail, vehicle count and stamp count, then confirm. Import replaces the local journey and garage. Export a backup first and close other game tabs. Graphics and sound preferences remain specific to each device.
 
-**Ultra** keeps the most distant details and updates shadows every frame. **Medium** caps scenic ride rendering at about 624,000 pixels, with the HUD at browser resolution. Low and Medium reuse some shadow frames and reduce distant crowd detail. **Auto** can step down if performance drops. The title, courtyard, and Sanctuary Loop use their own settings. Use Settings to inspect the local frame rate.
+The backup includes trail records, discovery order, garage ownership, chosen paint, coins and distance. The reader validates entries against the game's own map and vehicle catalogue before writing. The game can run without persistent storage, but a browser that blocks storage may lose progress on reload.
 
-The coastal and mountain riders wear a canvas pack on powered two-wheelers. The vintage scooter carries a strapped bedroll. The graphics pass adds sculpted sports bodywork, updated lights and registration mounts, rough alpine stone and water, beach nets, market garlands, and fallen petals along the ghats.
+## What to explore in the code
 
-## Title and navigation
-
-**Start Ride** and **Maps** open the trail picker. **New Journey** appears until the first recorded visit. **Continue** uses your last selected trail, its most recently discovered stop and your equipped vehicle. It does not restore a mid-leg position or restart a timer. The storage keys and save format are unchanged.
-
-Use the arrow keys and Enter to navigate the title controls. **Photo Mode** opens the selected trail for pictures without recording a journey. The optional [coffee link](https://ko-fi.com/r4huls3thi) appears on the title, in Pause and in Credits. It opens in a separate tab and requires internet access. The game and loading artwork run offline.
-
-Each map has an illustrated loading screen. The percentages report completed preparation steps. Scene construction and the first WebGL draw can take longer than the other steps. **Settings** shows the current frame measurement. The optional debug counter stays off the title screen.
-
-## Light, sound and the ride journal
-
-**Photo mode** freezes the ride, including any trial timer. Press **P** or choose **Photo mode** from pause. Drag to orbit, scroll or pinch to zoom, and adjust exposure or lighting. **Grid** adds a composition guide. **Rider** hides the vehicle and rider together. **Hide tools** folds the lower control panel. **Take photo** opens a preview, then **Save PNG** downloads the picture at the current render resolution. The image omits controls, grid and floating pickups on the six scenic trails. Close the preview, then press **P** or **Esc** to restore the original view, lighting and ride state.
-
-**Time of day** is under pause. A full simulated day takes 36 minutes of active play. Each new trail starts in its own light. Switch off **Day cycle** to hold a particular time, or press **Trail light** to return to that trail's starting hour. Ambient motion determines the initial cycle switch on a fresh trip. The separate Sanctuary Loop has fixed lighting.
-
-**Settings → Sound** has master, music, world ambience and vehicle/effects levels. Select **Apply** to keep your mix. The pause menu also has a mute toggle. All sound is generated by Web Audio after interaction. The six trails use original synthesized flute, drum and plucked drone parts, wind, water, bird calls, bells and different ambient layers. No sound files are loaded.
-
-**Ride journal** is on the title and pause menus. Open a card to see stops and vehicle-specific times. Visiting a stop through fast travel counts as discovery. Completing a trail requires a full leg. Garage test rides are excluded. Existing saves keep earlier trail, garage and distance totals. Individual stop stamps start with this version. Play in one tab at a time because tabs on the same origin share a save.
+| Concern | Implementation |
+| --- | --- |
+| Consistent movement | [Ride simulation](src/ride.js) separates movement from drawing. Tests exercise 30, 60 and 120 Hz. |
+| Large environments | [Ghats](src/ghats.js) streams nearby sections. [Materials](src/materials.js) batches repeated geometry. |
+| Fair timing | [Stopwatch](src/trails.js) measures elapsed time independently of physics catch-up. |
+| Save portability | [Passport](src/passport.js) validates files and restores the earlier garage if the second storage write fails. |
 
 ## Six trails
 
@@ -56,7 +45,7 @@ Choose **Start ride**, pick a trail and a starting point, then select **Start ri
 
 **Time trial** starts at the first stop. Accelerating starts the stopwatch. Opening the map or pausing suspends timing. Cruise and cinema are disabled until the trial ends. Each trail and vehicle combination has a separate personal best saved in the browser. There is no time limit. The return ride is scenic.
 
-## Phase 3 · Courtyard Garage
+## Courtyard Garage
 
 Choose **Garage** on the title screen or press **G**. You can also open it from the ride pause menu. On a new profile the display previews the Sports Bike. **Start ride** uses the equipped vehicle, initially the Classic Roadster.
 
@@ -125,6 +114,30 @@ Settings take effect with **Apply**. The close button or Escape discards unappli
 
 Auto chooses a preset from graphics capabilities and hardware hints. It reduces detail after consecutive slow measurement windows, ignoring startup and resizing. Manual presets remain fixed. Turning ambient motion off stops continuous rendering in the panorama. In a ride, pedalling, steering and camera motion continue while ambient animation pauses.
 
+## Graphics and performance
+
+**Ultra** keeps the most distant details and updates shadows every frame. **Medium** caps scenic ride rendering at about 624,000 pixels, with the HUD at browser resolution. Low and Medium reuse some shadow frames and reduce distant crowd detail. **Auto** can step down if performance drops. The title, courtyard, and Sanctuary Loop use their own settings. Use Settings to inspect the local frame rate.
+
+The coastal and mountain riders wear a canvas pack on powered two-wheelers. The vintage scooter carries a strapped bedroll. The graphics pass adds sculpted sports bodywork, updated lights and registration mounts, rough alpine stone and water, beach nets, market garlands, and fallen petals along the ghats.
+
+## Title and navigation
+
+**Start Ride** and **Maps** open the trail picker. **New Journey** appears until the first recorded visit. **Continue** uses your last selected trail, its most recently discovered stop and your equipped vehicle. It does not restore a mid-leg position or restart a timer. The storage keys and save format are unchanged.
+
+Use the arrow keys and Enter to navigate the title controls. **Photo Mode** opens the selected trail for pictures without recording a journey. The optional [coffee link](https://ko-fi.com/r4huls3thi) appears on the title, in Pause and in Credits. It opens in a separate tab and requires internet access. The game and loading artwork run offline.
+
+Each map has an illustrated loading screen. The percentages report completed preparation steps. Scene construction and the first WebGL draw can take longer than the other steps. **Settings** shows the current frame measurement. The optional debug counter stays off the title screen.
+
+## Light, sound and the ride journal
+
+**Photo mode** freezes the ride, including any trial timer. Press **P** or choose **Photo mode** from pause. Drag to orbit, scroll or pinch to zoom, and adjust exposure or lighting. **Grid** adds a composition guide. **Rider** hides the vehicle and rider together. **Hide tools** folds the lower control panel. **Take photo** opens a preview, then **Save PNG** downloads the picture at the current render resolution. The image omits controls, grid and floating pickups on the six scenic trails. Close the preview, then press **P** or **Esc** to restore the original view, lighting and ride state.
+
+**Time of day** is under pause. A full simulated day takes 36 minutes of active play. Each new trail starts in its own light. Switch off **Day cycle** to hold a particular time, or press **Trail light** to return to that trail's starting hour. Ambient motion determines the initial cycle switch on a fresh trip. The separate Sanctuary Loop has fixed lighting.
+
+**Settings → Sound** has master, music, world ambience and vehicle/effects levels. Select **Apply** to keep your mix. The pause menu also has a mute toggle. All sound is generated by Web Audio after interaction. The six trails use original synthesized flute, drum and plucked drone parts, wind, water, bird calls, bells and different ambient layers. No sound files are loaded.
+
+**Ride journal** is on the title and pause menus. Open a card to see stops and vehicle-specific times. Visiting a stop through fast travel counts as discovery. Completing a trail requires a full leg. Garage test rides are excluded. Existing saves keep earlier trail, garage and distance totals. Play in one tab at a time because tabs on the same origin share a save.
+
 ## Source guide
 
 - `src/travel-gear.js` builds the animated rider’s pack and the vintage scooter bedroll. `src/coachwork.js` provides seat, tyre, cabin and scooter details. `src/pedestrians.js` handles nearby walkers. `src/loading.js` paints the loading artwork.
@@ -148,4 +161,21 @@ Auto chooses a preset from graphics capabilities and hardware hints. It reduces 
 
 ## Optional checks
 
-Run `node tests/ride.mjs` with a recent Node.js version that supports automatic ES module detection. It tests the trail geometry, pedal alignment, steering, stopping, cruise and tailwind at multiple simulation rates. Run `node tests/varanasi.mjs` to check the round trip at three update rates and `node tests/frame-loop.mjs` to simulate delayed animation callbacks, recovery, loss of focus and pause. Run `node tests/fleet.mjs` for purchase, storage and motion tests across all twelve vehicles. Run `node tests/trails.mjs` to simulate both directions with all twelve vehicles across the six trails and check the 45 stops, timer and record storage. Run `node tests/daylight.mjs` for lighting and journal checks. With the source preview running, open [the audio test](http://127.0.0.1:8841/tests/sound.html) to render each trail’s music and ambience into memory and verify signal levels. The game itself requires only the browser.
+Use Node.js 22.12 or later. Each file is an independent test script. No package installation is required.
+
+```sh
+node tests/trails.mjs
+node tests/ride.mjs
+node tests/fleet.mjs
+node tests/varanasi.mjs
+node tests/frame-loop.mjs
+node tests/daylight.mjs
+node tests/resume.mjs
+node tests/passport.mjs
+```
+
+For a save regression check, discover a stop farther along a route, then a new stop behind it. Reload, choose **Continue** and check that the second stop wins. Export the journal, import it in a fresh profile and compare stamps, vehicle and best times.
+
+## Hosting
+
+Serve the repository root with GitHub Pages or any static web server. Keep `src/`, `vendor/`, `index.html`, `styles.css` and the Three.js license together. A blank canvas usually calls for checking WebGL 2 support, graphics acceleration and whether JavaScript files load with a module-compatible content type. Use **Low** graphics on slower devices.

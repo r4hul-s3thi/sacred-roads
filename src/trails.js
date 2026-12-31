@@ -176,13 +176,16 @@ export function journeyLog(storage) {
     records = {},
     visited = new Set(),
     completed = new Set();
+  const validStops = new Set();
   for (const j of journeys) {
-    j.stations.forEach((_, i) => {
-      const key = j.id + '/' + i;
-      if (Array.isArray(raw.stops) && raw.stops.includes(key)) stops.add(key);
-    });
+    j.stations.forEach((_, i) => validStops.add(j.id + '/' + i));
     if (Array.isArray(raw.visited) && raw.visited.includes(j.id)) visited.add(j.id);
     if (Array.isArray(raw.completed) && raw.completed.includes(j.id)) completed.add(j.id);
+  }
+  // Continue relies on Set insertion order. Validate in discovery order,
+  // not route order, especially when a player explores a trail in reverse.
+  if (Array.isArray(raw.stops)) {
+    for (const key of raw.stops) if (validStops.has(key)) stops.add(key);
   }
   for (const [key, v] of Object.entries(raw.records || {}))
     if (Number.isFinite(v) && v > 0) records[key] = v;

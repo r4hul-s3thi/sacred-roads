@@ -3,7 +3,9 @@ import { fleet } from './fleet.js';
 import { poster } from './atlas.js';
 
 const $ = (id) => document.getElementById(id);
+import { bindPassport } from './passport.js';
 export function journal(log, wallet) {
+  bindPassport(log, wallet);
   const panel = $('journal');
   $('closeJournal').onclick = () => panel.close();
   $('openJournal').onclick = () => {
@@ -18,6 +20,16 @@ export function journal(log, wallet) {
     ]
       .map(([a, b]) => '<span><b>' + a + '</b>' + b + '</span>')
       .join('');
+    const order = [log.selected, ...journeys.filter(j => j !== log.selected)];
+    const trail = order.find(j => j.stations.some((_,i) => !log.stops.has(j.id + '/' + i)));
+    const goal = $('journeyGoal');
+    const next = trail?.stations.find((_,i) => !log.stops.has(trail.id + '/' + i));
+    goal.textContent = next ? 'Next stamp · ' + next[1] + ' · ' + trail.name : 'All 45 stamps collected · Try a time trial';
+    const progress = document.createElement('progress');
+    progress.setAttribute('aria-label', 'Stops collected');
+    progress.max = journeys.reduce((n,j)=>n+j.stations.length,0);
+    progress.value = log.stops.size;
+    goal.append(progress);
     const cards = $('stamps');
     cards.replaceChildren();
     for (const j of journeys) {
