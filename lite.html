@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23162b">
+<title>Sacred Roads · Light ride</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff5db;background:#23162b;font:16px/1.4 system-ui,sans-serif}
+main{min-height:100svh;display:grid;grid-template-rows:auto minmax(240px,1fr) auto;max-width:1600px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header,footer{padding:14px max(18px,3vw)}h1,h2{font:600 clamp(1.4rem,3.5vw,2.4rem)/1.1 Georgia,serif;margin:0}
+small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:#ffc483;font-weight:650;margin-bottom:5px}
+a{color:#ffcf99;text-underline-offset:4px}button,select{font:inherit;font-weight:650;cursor:pointer;color:#fff5db;background:#372841;border:1px solid #ffffff50;border-radius:12px;padding:10px 16px;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}button:not(:disabled):hover{filter:brightness(1.18)}button:active{transform:translateY(2px)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffe589;outline-offset:4px}
+section{position:relative;overflow:hidden;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#panel{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:min(420px,93%);padding:clamp(18px,4vw,32px);background:#201729f5;border:1px solid #ffe6b257;border-radius:22px;text-align:center;box-shadow:0 10px 50px #15082550}
+#panel p{max-width:34ch;margin:15px auto;color:#e7dce8}#begin{background:#ffcb7c;color:#281225;border:0;width:100%;min-height:46px}
+#meter{height:5px;position:absolute;top:0;width:100%;background:#301e3838}#fill{height:100%;width:0;background:#fff3a6}
+#hud{position:absolute;top:18px;left:3%;right:3%;display:flex;align-items:start;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#hud span{padding:7px 12px;border-radius:12px;color:#fff7df;background:#241b2edb;font-size:.93rem}
+#hud[hidden]{display:none}#score{white-space:nowrap}#steer{flex-wrap:nowrap}#steer button{min-width:64px;min-height:47px}
+#footnote{font-size:.87rem;color:#e0cde9}
+@media(max-width:620px){header,footer{padding:12px 14px}#steer{width:100%;gap:6px}#steer button{flex:1}#footnote{display:none}header .row{width:100%}#hud span{font-size:13px}#panel{padding:19px}}
+@media(max-height:530px){header,footer{padding:5px 12px}#footnote,header small{display:none}#panel{padding:11px}#panel p{margin:7px auto;font-size:14px}h1,h2{font-size:20px}main{grid-template-rows:auto minmax(193px,1fr) auto}#steer{margin:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><small>Light ride · Canvas 2D</small><h1>Sacred Roads</h1></div>
+    <div class="row"><select id="trail" aria-label="Select trail"></select><a href="./index.html">3D edition</a></div>
+  </header>
+  <section aria-label="Scenic three-lane drive">
+    <canvas id="scene" aria-label="A red car on a mountain road. Steer towards yellow flowers."></canvas>
+    <div id="meter"><div id="fill"></div></div>
+    <div id="hud" hidden><span id="where"></span><span id="score"></span></div>
+    <div id="panel">
+      <small id="subtitle">Six trails</small>
+      <h2 id="title">Choose a trail</h2>
+      <p id="copy">Use ← and → or tap the arrows to change lanes and collect golden flowers. The car accelerates on its own.</p>
+      <button id="begin">Start ride</button>
+    </div>
+  </section>
+  <footer>
+    <span id="footnote">A / D to steer · Space to pause · Scores stay separate from your 3D journal.</span>
+    <div class="row" id="steer"><button id="left" disabled aria-label="Steer left">←</button><button id="pause" disabled>Pause</button><button id="right" disabled aria-label="Steer right">→</button></div>
+  </footer>
+</main>
+<script type="module" src="./src/lite.js"></script>
+</body>
+</html>

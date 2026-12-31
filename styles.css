@@ -3127,3 +3127,26 @@ body:not(.riding, .showroom) #fps {
 #passportTools button {border:1px solid #ffd28a77;color:var(--cream);background:#ffd28a12;border-radius:24px;padding:10px 18px;font-size:1rem}
 #passportTools button:hover,#passportTools button:focus-visible {background:#ffd28a30}
 #backupNote {text-align:center;color:#ebd1b8;font-size:.9rem;margin-top:10px}
+
+#lightRide:not([hidden]) {
+  display: block;
+  min-width: 180px;
+  width: min(86%, 345px);
+  padding: 14px 20px;
+  background: #ffd28a;
+  color: #29180e;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 9px;
+  margin: 15px 0 8px;
+}
+#lightRide:not([hidden]) + #reload {
+  background: transparent;
+  color: #ffdfa5;
+  border: none;
+}
+#loader:has(#lightRide:not([hidden])) #loadTrack {
+  max-width: min(90%, 520px);
+}

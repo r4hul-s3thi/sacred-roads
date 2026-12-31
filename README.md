@@ -2,7 +2,7 @@
 
 **A 3D ride across six Indian landscapes, built with JavaScript, Three.js and WebGL 2.** Choose from 12 vehicles, collect 45 stop stamps and keep a separate best time for each trail and vehicle.
 
-[Play in your browser](https://r4hul-s3thi.github.io/sacred-roads/) · [Start in Puri](https://r4hul-s3thi.github.io/sacred-roads/?trail=puri) · [Controls](#ride-controls) · [Run locally](#launch) · [Tests](#optional-checks)
+[Play in your browser](https://r4hul-s3thi.github.io/sacred-roads/) · [Play without WebGL](https://r4hul-s3thi.github.io/sacred-roads/lite.html) · [Start in Puri](https://r4hul-s3thi.github.io/sacred-roads/?trail=puri) · [Controls](#ride-controls) · [Run locally](#launch) · [Tests](#optional-checks)
 
 ## Take your first ride
 
@@ -10,6 +10,12 @@
 2. Hold **W** to accelerate, steer with **A** and **D**, or press **Space** for cruise. Touch controls appear on the ride screen.
 3. Press **C** to change the camera. Press **P** to frame a photo. Pause with **Esc** and open the ride journal to see the next undiscovered stop.
 4. Try a time trial when you know the route. Your first acceleration starts the clock.
+
+## Play without WebGL
+
+If your browser cannot create the 3D scene, choose **Play Light ride** or open [the 2D edition](https://r4hul-s3thi.github.io/sacred-roads/lite.html). It uses Canvas 2D and shares the six trail names, distances and stops with the full game.
+
+Choose a trail and press **Start ride**. The car accelerates automatically. Tap the arrows or use **A / D** or **← / →** to change lanes and collect flowers. Press **Space** to pause or resume. Switching tabs pauses the ride. Each trail keeps its own best flower count on this device. This edition leaves 3D garage ownership, stamps and time trials untouched.
 
 ## Take your progress with you
 
@@ -172,10 +178,11 @@ node tests/frame-loop.mjs
 node tests/daylight.mjs
 node tests/resume.mjs
 node tests/passport.mjs
+node tests/lite.mjs
 ```
 
 For a save regression check, discover a stop farther along a route, then a new stop behind it. Reload, choose **Continue** and check that the second stop wins. Export the journal, import it in a fresh profile and compare stamps, vehicle and best times.
 
 ## Hosting
 
-Serve the repository root with GitHub Pages or any static web server. Keep `src/`, `vendor/`, `index.html`, `styles.css` and the Three.js license together. A blank canvas usually calls for checking WebGL 2 support, graphics acceleration and whether JavaScript files load with a module-compatible content type. Use **Low** graphics on slower devices.
+Serve the repository root with GitHub Pages or any static web server. Keep `src/`, `vendor/`, `index.html`, `lite.html`, `styles.css` and the Three.js license together. A blank canvas usually calls for checking WebGL 2 support, graphics acceleration and whether JavaScript files load with a module-compatible content type. Use **Low** graphics on slower devices.

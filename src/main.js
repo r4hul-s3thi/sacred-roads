@@ -33,11 +33,14 @@ function failure(error) {
   console.error(error);
   document.body.classList.add('loading');
   document.querySelector('main').inert = true;
-  $('status').textContent = 'Scene unavailable';
+  $('status').textContent = 'Choose a ride';
   $('step').textContent = /WebGL|Graphics context/i.test(error?.message)
-    ? 'Sacred Roads needs WebGL 2. Check graphics acceleration in your browser, then try again.'
+    ? 'The 3D edition needs WebGL 2. Try Light ride in this browser or enable graphics acceleration for 3D.'
     : 'The scene could not load. Please try again.';
   progress.hidden = true;
+  $('percent').hidden = true;
+  $('lightRide').hidden = false;
+  $('lightRide').href = './lite.html' + location.search;
   $('reload').hidden = false;
 }
 async function start() {
