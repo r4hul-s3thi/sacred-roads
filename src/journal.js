@@ -1,10 +1,10 @@
-import { journeys, clockText } from './trails.js';
+import { journeys, clockText, resumePoint } from './trails.js';
 import { fleet } from './fleet.js';
 import { poster } from './atlas.js';
 
 const $ = (id) => document.getElementById(id);
 import { bindPassport } from './passport.js';
-export function journal(log, wallet) {
+export function journal(log, wallet, rideFrom) {
   bindPassport(log, wallet);
   const panel = $('journal');
   $('closeJournal').onclick = () => panel.close();
@@ -63,11 +63,21 @@ export function journal(log, wallet) {
           ? times.map(([v, t]) => '<p>' + v + ' · ' + clockText(t) + '</p>').join('')
           : '<p>Finish a time trial to set a record.</p>') +
         '</div>';
+      const point = resumePoint(log, j);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'journalRide';
+      button.textContent = (visited && count ? 'Resume at ' : 'Start at ') + point.name;
+      button.onclick = () => {
+        panel.close();
+        rideFrom(j, point.distance);
+      };
+      card.querySelector('div').prepend(button);
       poster(card.querySelector('canvas'), j);
       cards.append(card);
     }
     $('journalNote').textContent =
-      data.legs + ' full legs ridden · Open a trail to see its stops and best times.';
+      data.legs + ' full legs ridden · Open any trail to ride from its last discovery or see your best times.';
     panel.showModal();
     panel.scrollTop = 0;
   };

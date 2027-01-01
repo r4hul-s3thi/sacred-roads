@@ -4,6 +4,14 @@
 
 [Play in your browser](https://r4hul-s3thi.github.io/sacred-roads/) · [Play without WebGL](https://r4hul-s3thi.github.io/sacred-roads/lite.html) · [Start in Puri](https://r4hul-s3thi.github.io/sacred-roads/?trail=puri) · [Controls](#ride-controls) · [Run locally](#launch) · [Tests](#optional-checks)
 
+## Choose your ride
+
+| Edition | Best for | Progress |
+| --- | --- | --- |
+| [3D scenic ride](https://r4hul-s3thi.github.io/sacred-roads/?trail=kedarnath) | Exploring the mountains with a WebGL 2 browser | Journal stamps, garage and coins |
+| [3D time trial](https://r4hul-s3thi.github.io/sacred-roads/?trail=varanasi) | Select **Time trial** in the trail picker and race your best time | Records by vehicle and route |
+| [Light ride](https://r4hul-s3thi.github.io/sacred-roads/lite.html?trail=puri) | Collecting flowers on a three-lane road without WebGL | Separate best score for each trail |
+
 ## Take your first ride
 
 1. Open **Start Ride**, pick a route and leave **Scenic** selected. Try **Puri** for the coast or **Varanasi** for the riverfront.
@@ -20,6 +28,8 @@ Choose a trail and press **Start ride**. The car accelerates automatically. Tap 
 ## Take your progress with you
 
 The game stores progress in this browser on this site. **Continue** uses your most recently discovered stop on the selected trail. Returning to a known stop leaves discovery order intact.
+
+**Resume a different route** from the title screen. Open **Ride journal**, expand a trail and choose **Resume at**. Each route remembers its own most recently discovered stop. A new route starts at its first stop. For example, you can switch from Puri to Kedarnath and later resume Puri directly from its journal card.
 
 Choose **Ride journal → Export progress** to save a small JSON file. Open **Import progress** in another browser, review the trail, vehicle count and stamp count, then confirm. Import replaces the local journey and garage. Export a backup first and close other game tabs. Graphics and sound preferences remain specific to each device.
 

@@ -3150,3 +3150,19 @@ body:not(.riding, .showroom) #fps {
 #loader:has(#lightRide:not([hidden])) #loadTrack {
   max-width: min(90%, 520px);
 }
+
+#stamps .journalRide {
+  grid-column: 1 / -1;
+  padding: 12px 16px;
+  min-height: 44px;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  color: #311e13;
+  background: var(--gold);
+  font: 600 15px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  white-space: normal;
+}
+#stamps .journalRide:hover { background: var(--cream); }
+#stamps .journalRide:focus-visible { outline: 3px solid white; outline-offset: 3px; }

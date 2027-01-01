@@ -166,6 +166,18 @@ export function pathFor(trip) {
     lowCeiling: () => (hill || i === 1 || i === 4 ? 1 : 0),
   });
 }
+// Stamps retain discovery order independently of the direction of travel.
+export function resumePoint(log, trip = log.selected) {
+  let index = 0;
+  for (const key of log.stops) {
+    if (!key.startsWith(trip.id + '/')) continue;
+    const n = Number(key.slice(trip.id.length + 1));
+    if (Number.isInteger(n) && trip.stations[n]) index = n;
+  }
+  const [distance, name] = trip.stations[index];
+  return { distance, name, index };
+}
+
 export function journeyLog(storage) {
   let raw = {};
   try {

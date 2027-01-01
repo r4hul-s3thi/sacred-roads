@@ -2,7 +2,7 @@ import { loadingArt } from './loading.js';
 import { cycleSounds } from './audio.js';
 import { journal } from './journal.js';
 import { atlas } from './atlas.js';
-import { journeyLog, findTrip } from './trails.js';
+import { journeyLog, findTrip, resumePoint } from './trails.js';
 import { garageSave, lookup } from './fleet.js';
 import { machines } from './machines.js';
 import { garage } from './garage.js';
@@ -94,7 +94,7 @@ async function start() {
     models = machines();
   const log = journeyLog(storage),
     selectTrail = atlas(log);
-  journal(log, wallet);
+  journal(log, wallet, (trip, at) => launch(lookup(wallet.data.selected), false, trip, at));
   const requested = new URLSearchParams(location.search).get('trail');
   let current = requested === 'lake' ? null : findTrip(requested) || log.selected;
   let room,
@@ -151,7 +151,7 @@ async function start() {
   function menuState() {
     const have = log.visited.size > 0;
     $('continueRide').lastElementChild.textContent = have ? 'Continue' : 'New Journey';
-    $('continueRide').title = have ? 'Resume ' + log.selected.name : 'Choose a trail';
+    $('continueRide').title = have ? 'Resume ' + log.selected.name + ' at ' + resumePoint(log).name : 'Choose a trail';
     const muted = audio.mix.muted;
     $('speaker').ariaLabel = $('speaker').title = muted ? 'Turn sound on' : 'Mute sound';
     $('speaker').classList.toggle('off', muted);
@@ -175,9 +175,7 @@ async function start() {
     );
   $('continueRide').onclick = () => {
     if (!log.visited.size) return $('maps').click();
-    const j = log.selected,
-      key = [...log.stops].reverse().find((k) => k.startsWith(j.id + '/'));
-    launch(lookup(wallet.data.selected), false, j, key ? j.stations[+key.split('/')[1]][0] : 0);
+    launch(lookup(wallet.data.selected), false, log.selected, resumePoint(log).distance);
   };
   $('titlePhoto').onclick = () => launch(lookup(wallet.data.selected), true, current, 0, false, true);
   function travel() {

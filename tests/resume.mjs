@@ -23,3 +23,18 @@ assert.equal(restored.selected.id, first.id);
 assert.equal([...restored.stops].reverse().find(k => k.startsWith(first.id + '/')), first.id + '/1');
 assert.equal(journeyLog({getItem: () => '{"stops":true}'}).stops.size, 0);
 console.log('PASS Continue restores discovery order and filters invalid stops');
+
+import { resumePoint } from '../src/trails.js';
+assert.equal(resumePoint(restored).index, 1);
+assert.equal(resumePoint(restored,second).index,3);
+assert.equal(resumePoint(restored,journeys[2]).distance,0);
+for (const j of journeys) {
+  const tracker=journeyLog({getItem:()=>null,setItem(){}});
+  tracker.enter(j);
+  tracker.discover(j, j.stations.length-1);
+  tracker.discover(j, 2);
+  tracker.discover(j, j.stations.length-1);
+  const [distance,name]=j.stations[2];
+  assert.deepEqual(resumePoint(tracker,j),{distance,name,index:2});
+}
+console.log('PASS per-trail journal resume points across all six trails');
